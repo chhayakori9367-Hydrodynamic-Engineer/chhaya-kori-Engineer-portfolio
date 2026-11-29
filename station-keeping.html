@@ -576,6 +576,61 @@
     weightSlider.addEventListener("input", updateSimulation);
 
     updateSimulation();
+
+    <section>
+      <h2>4. Interpreting Warnings, Submerged Weight ($w$) &amp; Design Trade-Offs</h2>
+      <p>
+        In a static catenary check, geometry (<strong>l<sub>s</sub></strong>, <strong>x<sub>s</sub></strong>, and grounded length <strong>L<sub>g</sub></strong>)
+        is governed by water depth (<strong>h</strong>) and horizontal span/offset, while submerged unit weight (<strong>w</strong>) scales the resulting
+        tensions (<strong>T<sub>H</sub> = a &middot; w</strong>, <strong>T<sub>F</sub> = T<sub>H</sub> + w &middot; h</strong>). Below is how the status indicators
+        and material weight choices translate into practical mooring engineering:
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 18px;">
+        <div class="concept-card">
+          <h3>Seabed Buffer Intact (L<sub>g</sub> &gt; 0)</h3>
+          <p>
+            A positive length of line still rests on the seabed. Seabed friction and weight absorb horizontal pull, keeping
+            vertical uplift at the anchor zero or negligible.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Grounded Line Exhausted / Uplift Risk</h3>
+          <p>
+            As offset or water depth increases, <strong>L<sub>g</sub></strong> shrinks toward zero. Once the Touchdown Point (TDP)
+            nears or reaches the anchor, uplift forces develop—critical for drag anchors designed mainly for horizontal loads.
+          </p>
+        </div>
+
+        <div class="concept-card">
+          <h3>Weight ($w$), Material &amp; Buoyancy</h3>
+          <p>
+            Increasing <strong>w</strong> raises tension without altering pure inextensible geometry, whereas lighter ropes or
+            intermediate subsurface buoys/floats can reduce tension or shape line profile—at the cost of stiffness, offset, or material trade-offs.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-grid">
+        <div class="formula-box">
+          <h3>Status &amp; Warning Meaning</h3>
+          <p>
+            <strong>Buffer Intact:</strong> Safe seabed chain margin remains; anchor uplift is not active.<br />
+            <strong>Near Exhaustion / Uplift Risk:</strong> Grounded chain is almost gone; verify anchor uplift limits and excursion margins.
+          </p>
+        </div>
+
+        <div class="formula-box">
+          <h3>Engineering Conclusion</h3>
+          <p>
+            Do not pick line weight by tension alone. Balance <strong>tension (MBL/safety factor)</strong>, <strong>vessel offset/excursion</strong>,
+            <strong>seabed grounded length (L<sub>g</sub> &gt; 0)</strong>, and line material/buoyancy to keep the floating unit safely inside its watch circle.
+          </p>
+        </div>
+      </div>
+    </section>
+  
   </script>
 </body>
 </html>
