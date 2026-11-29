@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chhaya Kori | Mooring & Anchoring Analysis Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ocean: {
+              950: '#060d17',
+              900: '#08111e',
+              850: '#0d1b2a',
+              800: '#13263a',
+              700: '#1d3550',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #08111e;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Technical Blueprint Grid Background */
+    .blueprint-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    }
+
+    /* Wave & Float Subtle Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(0.8deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .vessel-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .glow-dot {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06b6d4 0%, #f59e0b 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 3px solid #08111e;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+      margin-top: -6px;
+    }
+
+    /* Print Styles for CV Modal */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cv-printable-area, #cv-printable-area * {
+        visibility: visible;
+      }
+      #cv-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="blueprint-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900/95 border border-cyan-500/40 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+      <span id="toast-message" class="text-sm font-medium">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-ocean-900/80 backdrop-blur-lg border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 font-mono text-xs font-bold group-hover:bg-cyan-500/20 transition">
+            CK
+          </div>
+          <span class="font-mono text-xs sm:text-sm tracking-wider text-slate-200 font-semibold">
+            CK <span class="text-cyan-400">//</span> MOORING &amp; HYDRODYNAMICS
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#domains" class="hover:text-cyan-400 transition">Focus Areas</a>
+          <a href="#methodology" class="hover:text-cyan-400 transition">Methodology</a>
+          <a href="#credentials" class="hover:text-cyan-400 transition">Experience &amp; Education</a>
+          <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+        </nav>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-3">
+          <button onclick="openCvModal()" class="px-3.5 py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-xs sm:text-sm font-medium transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>View CV Summary</span>
+          </button>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800/70 focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ocean-850 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2">
+      <a href="#domains" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Focus Areas</a>
+      <a href="#methodology" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Methodology</a>
+      <a href="#credentials" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Experience &amp; Education</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm text-slate-300 hover:bg-slate-800 hover:text-cyan-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-800/70">
+      <!-- Ambient Background Glow -->
+      <div class="absolute top-10 left-1/4 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 right-1/4 w-72 h-72 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column: Identity & Positioning -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono text-xs tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-amber-400 glow-dot"></span>
+              AVAILABLE FOR OFFSHORE &amp; MOORING ENGINEERING ROLES
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-100">
+                Chhaya Kori
+              </h1>
+              <p class="font-display text-lg sm:text-xl font-semibold text-cyan-400 leading-snug">
+                Mooring &amp; Anchoring Analysis Engineer <span class="text-slate-500">|</span> Offshore Hydrodynamics &amp; Station Keeping
+              </p>
+            </div>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+              Specializing in analytical engineering, station-keeping evaluation, and hydrodynamic load modeling for floating marine and offshore systems. <span class="text-slate-100 font-medium">B.Tech in Ocean Engineering &amp; Naval Architecture from IIT Kharagpur</span>, backed by <span class="text-slate-100 font-medium">6 years</span> of dedicated R&amp;D and calculation experience.
+            </p>
+
+            <!-- Key Quick Metrics -->
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-ocean-850/90 border border-slate-800">
+                <div class="font-mono text-xs text-slate-400">DOMAIN FOCUS</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-slate-100 mt-1">Station Keeping</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ocean-850/90 border border-slate-800">
+                <div class="font-mono text-xs text-slate-400">EXPERIENCE</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-cyan-300 mt-1">6 Years R&amp;D</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-ocean-850/90 border border-slate-800">
+                <div class="font-mono text-xs text-slate-400">ALMA MATER</div>
+                <div class="font-display font-semibold text-sm sm:text-base text-slate-100 mt-1">IIT Kharagpur</div>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#domains" class="px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-ocean-950 font-semibold text-sm transition shadow-lg shadow-cyan-500/20">
+                Explore Technical Focus
+              </a>
+              <a href="#contact" class="px-5 py-3 rounded-xl bg-ocean-850 hover:bg-ocean-800 border border-slate-700 text-slate-100 font-medium text-sm transition">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Catenary Mooring & Station-Keeping Schematic -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-ocean-850/90 border border-slate-800/90 p-4 sm:p-6 shadow-2xl relative overflow-hidden">
+              <!-- Schematic Header -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400 block">Interactive Engineering Schematic</span>
+                  <h2 class="font-display text-sm sm:text-base font-semibold text-slate-100">Catenary Mooring &amp; Station-Keeping Response</h2>
+                </div>
+                <span id="sea-state-badge" class="px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                  OPERATIONAL SEA STATE
+                </span>
+              </div>
+
+              <!-- SVG Offshore Schematic -->
+              <div class="my-4 rounded-xl bg-ocean-950/90 border border-slate-800/80 p-2 relative">
+                <svg id="mooring-svg" viewBox="0 0 560 290" class="w-full h-auto block" role="img" aria-label="Offshore Catenary Mooring and Station-Keeping Schematic">
+                  <defs>
+                    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#08111e" stop-opacity="0.85" />
+                    </linearGradient>
+                    <linearGradient id="seabedGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1e293b" />
+                      <stop offset="100%" stop-color="#0f172a" />
+                    </linearGradient>
+                    <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee" />
+                    </marker>
+                    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+                    </marker>
+                  </defs>
+
+                  <!-- Depth Reference Lines -->
+                  <line x1="20" y1="78" x2="540" y2="78" stroke="#22d3ee" stroke-opacity="0.2" stroke-dasharray="4 4" />
+                  <text x="26" y="70" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9">MSL (z = 0.0 m)</text>
+
+                  <!-- Water Column Fill -->
+                  <path d="M 10 78 Q 80 72, 150 78 T 290 78 T 430 78 T 550 78 L 550 252 L 10 252 Z" fill="url(#waterGrad)" />
+
+                  <!-- Water Surface Wave -->
+                  <path id="wave-surface" d="M 10 78 Q 80 72, 150 78 T 290 78 T 430 78 T 550 78" fill="none" stroke="#22d3ee" stroke-width="2" />
+
+                  <!-- Environmental Load Vectors (Wave / Current / Wind) -->
+                  <g id="env-vectors">
+                    <line x1="34" y1="45" x2="98" y2="45" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+                    <text x="34" y="37" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9">WIND / WAVE</text>
+                    <line x1="34" y1="112" x2="92" y2="112" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrowCyan)" />
+                    <text x="34" y="125" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="9">CURRENT PROFILE</text>
+                  </g>
+
+                  <!-- Reference Mean Position Vertical Line -->
+                  <line x1="280" y1="36" x2="280" y2="252" stroke="#475569" stroke-width="1" stroke-dasharray="3 3" />
+                  <text x="285" y="45" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="8.5">INITIAL POSITION</text>
+
+                  <!-- Seabed Layer -->
+                  <rect x="10" y="252" width="540" height="28" rx="4" fill="url(#seabedGrad)" />
+                  <line x1="10" y1="252" x2="550" y2="252" stroke="#475569" stroke-width="2" />
+                  <text x="26" y="270" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">SEABED / ANCHOR EMBEDMENT ZONE</text>
+
+                  <!-- Windward Catenary Mooring Line (Left - Higher Tension) -->
+                  <path id="mooring-windward" d="M 244 92 Q 168 215, 72 252" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+                  <!-- Leeward Catenary Mooring Line (Right - Slack) -->
+                  <path id="mooring-leeward" d="M 316 92 Q 395 232, 488 252" fill="none" stroke="#06b6d4" stroke-width="2" stroke-opacity="0.85" />
+
+                  <!-- Anchor Touchdown & Anchor Symbols -->
+                  <!-- Left Anchor -->
+                  <g transform="translate(66, 246)">
+                    <polygon points="0,6 14,0 11,12" fill="#f59e0b" />
+                    <circle cx="14" cy="6" r="3" fill="#fef3c7" />
+                    <text x="-32" y="-6" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="8.5">ANCHOR A1</text>
+                  </g>
+                  <!-- Right Anchor -->
+                  <g transform="translate(482, 246)">
+                    <polygon points="14,6 0,0 3,12" fill="#22d3ee" />
+                    <circle cx="0" cy="6" r="3" fill="#cffafe" />
+                    <text x="-14" y="-6" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="8.5">ANCHOR A2</text>
+                  </g>
+
+                  <!-- Floating Offshore Structure / Hull -->
+                  <g id="floating-vessel" class="vessel-float" transform="translate(0, 0)">
+                    <!-- Submerged Columns / Pontoon -->
+                    <rect x="242" y="72" width="76" height="24" rx="5" fill="#1e293b" stroke="#22d3ee" stroke-width="1.8" />
+                    <!-- Topside Deck -->
+                    <rect x="250" y="56" width="60" height="16" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.3" />
+                    <!-- Fairlead Nodes -->
+                    <circle cx="244" cy="92" r="3.5" fill="#f59e0b" />
+                    <circle cx="316" cy="92" r="3.5" fill="#22d3ee" />
+                    <text x="257" y="67" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">FLOATER</text>
+                  </g>
+
+                  <!-- Dynamic Offset Indicator -->
+                  <g id="offset-indicator">
+                    <line id="offset-line" x1="280" y1="106" x2="294" y2="106" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowAmber)" />
+                    <text id="offset-label" x="280" y="120" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9">ΔX = +3.2 m</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Interactive Load Controller -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-mono">
+                  <span class="text-slate-400">ENVIRONMENTAL LOAD SEVERITY</span>
+                  <span id="load-factor-display" class="text-cyan-300 font-semibold">1.00x (Operational)</span>
+                </div>
+                <input id="sea-state-slider" type="range" min="0" max="100" value="25" class="w-full" aria-label="Environmental Load Severity Slider" />
+                
+                <!-- Live Simulated Readouts -->
+                <div class="grid grid-cols-3 gap-2.5 pt-2">
+                  <div class="p-2.5 rounded-lg bg-ocean-900 border border-slate-800">
+                    <span class="block font-mono text-[10px] text-slate-400">SURGE OFFSET (ΔX)</span>
+                    <span id="metric-offset" class="font-mono text-sm font-semibold text-slate-100">3.2 m</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-ocean-900 border border-slate-800">
+                    <span class="block font-mono text-[10px] text-slate-400">FAIRLEAD TENSION</span>
+                    <span id="metric-tension" class="font-mono text-sm font-semibold text-amber-300">1,420 kN</span>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-ocean-900 border border-slate-800">
+                    <span class="block font-mono text-[10px] text-slate-400">ANCHOR UPLIFT</span>
+                    <span id="metric-uplift" class="font-mono text-sm font-semibold text-cyan-300">0.0° (Embedded)</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-400 italic">
+                  *Illustrative analytical visualization demonstrating catenary geometry, fairlead tension shift, and seabed touchdown response under increasing environmental loads.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Technical Domains Section -->
+    <section id="domains" class="py-16 sm:py-24 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Core Specialization</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-100 mt-2">
+            Technical Focus Areas
+          </h2>
+          <p class="text-slate-400 mt-3 text-base leading-relaxed">
+            Focused directly on station-keeping reliability, hydrodynamic force assessment, and rigorous analytical engineering for floating marine systems.
+          </p>
+        </div>
+
+        <!-- 3 Technical Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="group rounded-2xl bg-ocean-850/90 border border-slate-800 hover:border-cyan-500/50 p-6 sm:p-7 transition duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-100">
+                Mooring &amp; Station-Keeping Analysis
+              </h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Evaluating mooring line configurations and anchor holding demands to maintain floating assets safely within permissible watch circles.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Catenary &amp; taut mooring system load evaluation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Line tension, excursion &amp; offset limit verification</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Anchor holding capacity &amp; seabed load assessment</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Intact &amp; damaged condition safety checks</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 font-mono text-xs text-cyan-400">
+              01 // STATION KEEPING
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group rounded-2xl bg-ocean-850/90 border border-slate-800 hover:border-cyan-500/50 p-6 sm:p-7 transition duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-100">
+                Offshore Hydrodynamics
+              </h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Quantifying wave, current, and wind interactions on floating bodies to establish accurate environmental forcing and motion behavior.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Wave, wind &amp; current environmental load modeling</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Vessel &amp; floating structure motion response</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Hydrodynamic force modeling &amp; drift evaluation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">▹</span>
+                  <span>Directional &amp; sea-state sensitivity checks</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 font-mono text-xs text-cyan-400">
+              02 // HYDRODYNAMICS
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group rounded-2xl bg-ocean-850/90 border border-slate-800 hover:border-cyan-500/50 p-6 sm:p-7 transition duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-105 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-100">
+                Analytical &amp; R&amp;D Engineering
+              </h3>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Applying first-principles mechanics and structured calculation workflows to solve non-standard marine and offshore engineering challenges.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 mt-1">▹</span>
+                  <span>First-principles engineering calculations &amp; modeling</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 mt-1">▹</span>
+                  <span>Structured load-case matrices &amp; boundary checks</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 mt-1">▹</span>
+                  <span>Independent technical verification &amp; validation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-400 mt-1">▹</span>
+                  <span>Clear calculation notes &amp; design documentation</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 font-mono text-xs text-amber-400">
+              03 // ANALYTICAL R&amp;D
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Analytical Workflow & Methodology -->
+    <section id="methodology" class="py-16 sm:py-24 border-b border-slate-800/70 bg-ocean-950/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Engineering Workflow</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-100 mt-2">
+            Analytical Methodology Pipeline
+          </h2>
+          <p class="text-slate-400 mt-3 text-base">
+            Select any stage below to inspect how environmental inputs translate into verified station-keeping and anchoring deliverables.
+          </p>
+        </div>
+
+        <!-- 4-Step Selector Tabs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist">
+          <button onclick="selectMethodStep(0)" id="step-tab-0" class="method-tab text-left p-4 rounded-xl border border-cyan-400 bg-cyan-500/15 transition">
+            <span class="font-mono text-xs text-cyan-300 block">STEP 01</span>
+            <span class="font-display font-semibold text-sm sm:text-base text-slate-100 mt-1 block">Environmental &amp; Metocean Definition</span>
+          </button>
+          <button onclick="selectMethodStep(1)" id="step-tab-1" class="method-tab text-left p-4 rounded-xl border border-slate-800 bg-ocean-850/80 hover:border-slate-700 transition">
+            <span class="font-mono text-xs text-slate-400 block">STEP 02</span>
+            <span class="font-display font-semibold text-sm sm:text-base text-slate-200 mt-1 block">Hydrodynamic &amp; Force Modeling</span>
+          </button>
+          <button onclick="selectMethodStep(2)" id="step-tab-2" class="method-tab text-left p-4 rounded-xl border border-slate-800 bg-ocean-850/80 hover:border-slate-700 transition">
+            <span class="font-mono text-xs text-slate-400 block">STEP 03</span>
+            <span class="font-display font-semibold text-sm sm:text-base text-slate-200 mt-1 block">Mooring Response &amp; Tension Analysis</span>
+          </button>
+          <button onclick="selectMethodStep(3)" id="step-tab-3" class="method-tab text-left p-4 rounded-xl border border-slate-800 bg-ocean-850/80 hover:border-slate-700 transition">
+            <span class="font-mono text-xs text-slate-400 block">STEP 04</span>
+            <span class="font-display font-semibold text-sm sm:text-base text-slate-200 mt-1 block">Anchor Verification &amp; Reporting</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Step Detail Panel -->
+        <div id="method-detail-panel" class="rounded-2xl bg-ocean-850 border border-slate-800 p-6 sm:p-8 shadow-xl">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Credentials (2-Column Split) -->
+    <section id="credentials" class="py-16 sm:py-24 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Track Record</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-100 mt-2">
+            Experience, Education &amp; Technical Environment
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Experience & Education -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Experience Card -->
+            <div class="rounded-2xl bg-ocean-850/90 border border-slate-800 p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/30 font-mono text-xs text-cyan-300">
+                  EXPERIENCE // 6 YEARS
+                </span>
+                <span class="font-mono text-xs text-slate-400">Marine &amp; Offshore R&amp;D</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-100">
+                R&amp;D / Analysis Engineer
+              </h3>
+              <p class="text-cyan-400 font-medium text-sm mt-0.5">
+                Inventocean Technologies Pvt. Ltd.
+              </p>
+              <ul class="mt-4 space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">•</span>
+                  <span>Executed dedicated engineering calculations and analytical evaluations focused on mooring, anchoring, hydrodynamic forces, and marine component behavior.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">•</span>
+                  <span>Evaluated environmental and operational load cases to verify design margins, structural/line integrity, and station-keeping performance.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">•</span>
+                  <span>Authored structured calculation notes, technical verification reports, and analytical recommendations to support engineering decisions.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-cyan-400 mt-1">•</span>
+                  <span>Collaborated across technical teams to refine analytical workflows, validate assumptions, and ensure accuracy across deliverables.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Education Card -->
+            <div class="rounded-2xl bg-ocean-850/90 border border-slate-800 p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/30 font-mono text-xs text-amber-300">
+                  EDUCATION // PREMIER INSTITUTE
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-100">
+                B.Tech (Hons.) in Ocean Engineering and Naval Architecture
+              </h3>
+              <p class="text-slate-200 font-medium text-sm mt-1">
+                Indian Institute of Technology Kharagpur (IIT Kharagpur)
+              </p>
+              <p class="text-slate-400 text-sm mt-3 leading-relaxed">
+                Grounded in marine hydrodynamics, ocean wave mechanics, offshore structures, stability principles, and analytical engineering fundamentals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Customizable Technical Stack & Positioning Notes -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-2xl bg-ocean-850/90 border border-slate-800 p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-lg font-bold text-slate-100">
+                  Core Technical Stack &amp; Capabilities
+                </h3>
+                <span class="font-mono text-[11px] text-slate-400">CUSTOMIZABLE</span>
+              </div>
+              <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                Core analytical domains and calculation environments. (You can easily customize the software tags below in the HTML to match your exact licensed tools.)
+              </p>
+
+              <div class="space-y-4">
+                <div>
+                  <span class="font-mono text-xs text-cyan-400 block mb-2">ANALYSIS &amp; MODELING DOMAINS</span>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Catenary &amp; Taut Mooring</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Anchor Holding &amp; Uplift</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Wave &amp; Current Loads</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Station-Keeping Offsets</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Load-Case Matrices</span>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="font-mono text-xs text-amber-400 block mb-2">COMPUTATIONAL &amp; ENGINEERING TOOLS</span>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Analytical Spreadsheets / VBA</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">MATLAB / Numerical Scripts</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-slate-700/80 text-xs text-slate-200">Python (Engineering Calc)</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-ocean-900 border border-dashed border-cyan-500/40 text-xs text-cyan-300">+ Add Specific Mooring/Hydro Tools</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Positioning Callout Box -->
+            <div class="rounded-2xl bg-gradient-to-br from-cyan-950/50 to-ocean-850 border border-cyan-500/30 p-6">
+              <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Engineering Focus Note</span>
+              <h4 class="font-display text-base font-bold text-slate-100 mt-1.5">
+                Specialized Station-Keeping vs. General Shipyard Design
+              </h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                My engineering career is dedicated specifically to <strong class="text-slate-100">analytical calculations, hydrodynamics, mooring tension analysis, and anchoring evaluations</strong>—bringing focused quantitative depth rather than routine shipyard drafting or general arrangement work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & LinkedIn Integration Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Connect</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-100 mt-2">
+          Discuss Mooring, Anchoring &amp; Offshore Hydrodynamics Roles
+        </h2>
+        <p class="text-slate-400 mt-3 text-base max-w-2xl mx-auto">
+          Open to specialized engineering, R&amp;D, and technical analysis opportunities in offshore mooring systems, station keeping, and marine hydrodynamics.
+        </p>
+
+        <!-- Contact Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 text-left">
+          <!-- Email Copy Card -->
+          <div class="rounded-2xl bg-ocean-850 border border-slate-800 p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs text-slate-400">DIRECT EMAIL</span>
+              <p id="contact-email-text" class="font-mono text-sm text-slate-100 mt-1.5 break-all">
+                chhayakori9367@gmail.com
+              </p>
+            </div>
+            <button onclick="copyEmail()" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-300 text-xs font-semibold transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copy Email Address</span>
+            </button>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="rounded-2xl bg-ocean-850 border border-slate-800 p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs text-slate-400">LINKEDIN PROFILE</span>
+              <p class="text-sm text-slate-200 mt-1.5 font-medium">
+                Chhaya Kori
+              </p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Mooring &amp; Anchoring Analysis Engineer
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/chhaya-kori-658472148/" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition flex items-center justify-center gap-2">
+              <span>Open LinkedIn Profile</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Location Card -->
+          <div class="rounded-2xl bg-ocean-850 border border-slate-800 p-5 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-xs text-slate-400">BASE LOCATION</span>
+              <p class="text-sm text-slate-100 font-semibold mt-1.5">
+                Bhopal, Madhya Pradesh
+              </p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                India (Open to Remote / Hybrid / Relocation)
+              </p>
+            </div>
+            <button onclick="openCvModal()" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-semibold transition">
+              Open Printable CV Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 bg-ocean-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="font-mono">
+        © 2026 CHHAYA KORI — MOORING &amp; ANCHORING ANALYSIS ENGINEER
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="openCvModal()" class="hover:text-cyan-400 transition">CV Summary</button>
+        <a href="#top" class="hover:text-cyan-400 transition">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable / Copyable CV Modal -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ocean-950/85 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="relative w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden my-8">
+      <!-- Modal Top Controls (Hidden on Print) -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-ocean-950 border-b border-slate-800">
+        <span class="font-mono text-xs text-cyan-400 font-semibold">EXECUTIVE CV SUMMARY PREVIEW</span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="copyCvText()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition">
+            Copy Text
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-ocean-950 text-xs font-semibold transition">
+            Print / Save PDF
+          </button>
+          <button onclick="closeCvModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close Modal">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable CV Body -->
+      <div id="cv-printable-area" class="p-6 sm:p-10 bg-white text-slate-900 space-y-6">
+        <div class="border-b-2 border-slate-900 pb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Chhaya Kori</h2>
+          <p class="text-sm sm:text-base font-semibold text-cyan-800 mt-1">
+            Mooring &amp; Anchoring Analysis Engineer | Offshore Hydrodynamics &amp; Station Keeping
+          </p>
+          <p class="text-xs text-slate-600 mt-2 font-mono">
+            Bhopal, Madhya Pradesh, India | Email: chhaya.kori9367@gmail.com | LinkedIn: https://www.linkedin.com/in/chhaya-kori-658472148/
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Professional Summary</h3>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            Mooring and Anchoring Analysis Engineer specializing in offshore hydrodynamics and station keeping, backed by 6 years of analytical and R&amp;D calculation experience in the marine and offshore domain. Experienced in evaluating hydrodynamic loads, floating-system responses, mooring line tensions, and anchor holding demands to support reliable station-keeping engineering. B.Tech in Ocean Engineering and Naval Architecture from IIT Kharagpur.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Core Competencies</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-800">
+            <li>• Mooring Line &amp; Station-Keeping Analysis</li>
+            <li>• Anchor Holding &amp; Seabed Load Assessment</li>
+            <li>• Wave, Current &amp; Wind Load Evaluation</li>
+            <li>• Floating Structure Motion &amp; Offset Checks</li>
+            <li>• First-Principles Analytical Calculations</li>
+            <li>• Technical Calculation Reports &amp; Verification</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Experience</h3>
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline">
+              <h4 class="font-bold text-sm text-slate-900">R&amp;D / Analysis Engineer — Inventocean Technologies Pvt. Ltd.</h4>
+              <span class="font-mono text-xs text-slate-600">6 Years</span>
+            </div>
+            <ul class="mt-2 space-y-1.5 text-sm text-slate-800 list-disc pl-5">
+              <li>Executed engineering calculations and analytical evaluations focused on mooring, anchoring, hydrodynamic forces, and marine component behavior.</li>
+              <li>Analyzed environmental and operational load cases to verify design margins and station-keeping performance under varying sea states.</li>
+              <li>Prepared structured calculation notes, verification findings, and technical recommendations for engineering review.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Education</h3>
+          <p class="font-bold text-sm text-slate-900">B.Tech (Hons.) in Ocean Engineering and Naval Architecture</p>
+          <p class="text-sm text-slate-700">Indian Institute of Technology Kharagpur (IIT Kharagpur)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Toast Notification Helper (Never uses alert())
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // 2. Mobile Navigation Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 3. Interactive Catenary Mooring Schematic Slider Logic
+    const slider = document.getElementById('sea-state-slider');
+    const seaBadge = document.getElementById('sea-state-badge');
+    const loadFactorDisplay = document.getElementById('load-factor-display');
+    const metricOffset = document.getElementById('metric-offset');
+    const metricTension = document.getElementById('metric-tension');
+    const metricUplift = document.getElementById('metric-uplift');
+    const vesselGroup = document.getElementById('floating-vessel');
+    const windwardLine = document.getElementById('mooring-windward');
+    const leewardLine = document.getElementById('mooring-leeward');
+    const offsetLine = document.getElementById('offset-line');
+    const offsetLabel = document.getElementById('offset-label');
+
+    function updateMooringSimulation(val) {
+      const ratio = val / 100; // 0.0 to 1.0
+      const surgeShiftPx = ratio * 24; // 0 to 24px visual shift
+      const offsetMeters = (2.1 + ratio * 14.8).toFixed(1);
+      const tensionKn = Math.round(1150 + ratio * 2650).toLocaleString('en-US');
+      const loadFactor = (1.0 + ratio * 1.45).toFixed(2);
+
+      // Move vessel horizontally based on surge offset
+      vesselGroup.setAttribute('transform', `translate(${surgeShiftPx.toFixed(1)}, 0)`);
+
+      // Update fairlead coordinates dynamically
+      const leftFairleadX = 244 + surgeShiftPx;
+      const rightFairleadX = 316 + surgeShiftPx;
+
+      // Windward line tautens (control point lifts up, touchdown moves left)
+      const windCtrlX = 168 - ratio * 22;
+      const windCtrlY = 215 - ratio * 42;
+      const windTouchX = 72 + (1 - ratio) * 18;
+      windwardLine.setAttribute('d', `M ${leftFairleadX.toFixed(1)} 92 Q ${windCtrlX.toFixed(1)} ${windCtrlY.toFixed(1)}, ${windTouchX.toFixed(1)} 252`);
+
+      // Leeward line becomes slacker
+      const leeCtrlX = 395 + surgeShiftPx * 0.6;
+      const leeCtrlY = 232 + ratio * 12;
+      leewardLine.setAttribute('d', `M ${rightFairleadX.toFixed(1)} 92 Q ${leeCtrlX.toFixed(1)} ${leeCtrlY.toFixed(1)}, 488 252`);
+
+      // Update Offset Arrow & Label
+      const centerNow = 280 + surgeShiftPx;
+      offsetLine.setAttribute('x2', Math.max(284, centerNow).toFixed(1));
+      offsetLabel.textContent = `ΔX = +${offsetMeters} m`;
+
+      // Update Metric Text
+      metricOffset.textContent = `${offsetMeters} m`;
+      metricTension.textContent = `${tensionKn} kN`;
+
+      if (ratio < 0.45) {
+        seaBadge.textContent = 'OPERATIONAL SEA STATE';
+        seaBadge.className = 'px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        loadFactorDisplay.textContent = `${loadFactor}x (Operational)`;
+        loadFactorDisplay.className = 'text-cyan-300 font-semibold';
+        metricUplift.textContent = '0.0° (Embedded)';
+        metricUplift.className = 'font-mono text-sm font-semibold text-cyan-300';
+      } else if (ratio < 0.78) {
+        seaBadge.textContent = 'DESIGN SQUALL / ULS CHECK';
+        seaBadge.className = 'px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        loadFactorDisplay.textContent = `${loadFactor}x (Elevated)`;
+        loadFactorDisplay.className = 'text-amber-300 font-semibold';
+        metricUplift.textContent = '0.0° (Touchdown OK)';
+        metricUplift.className = 'font-mono text-sm font-semibold text-amber-300';
+      } else {
+        seaBadge.textContent = 'EXTREME STORM (100-YR)';
+        seaBadge.className = 'px-2.5 py-1 rounded-md font-mono text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        loadFactorDisplay.textContent = `${loadFactor}x (Extreme Storm)`;
+        loadFactorDisplay.className = 'text-rose-300 font-semibold';
+        metricUplift.textContent = '2.4° (Verify Uplift)';
+        metricUplift.className = 'font-mono text-sm font-semibold text-rose-300';
+      }
+    }
+
+    slider.addEventListener('input', (e) => updateMooringSimulation(e.target.value));
+    updateMooringSimulation(25);
+
+    // 4. Interactive 4-Step Methodology Pipeline
+    const methodSteps = [
+      {
+        code: 'STEP 01 // METOCEAN & BOUNDARY INPUTS',
+        title: 'Environmental & Metocean Definition',
+        summary: 'Establishing water depth, seabed bathymetry/soil parameters, and directional wave, wind, and current profiles across operational and extreme return periods.',
+        inputs: ['Significant wave height (Hs) & peak period (Tp)', 'Surface-to-seabed current velocity profiles', '1-hr / 10-min mean wind speeds & collinear/non-collinear headings'],
+        outputs: ['Structured Environmental Load Matrix', 'Design Basis & Boundary Condition Summary']
+      },
+      {
+        code: 'STEP 02 // FORCE & MOTION EVALUATION',
+        title: 'Hydrodynamic & Force Modeling',
+        summary: 'Computing steady wind/current drag forces, wave-frequency motion responses, and mean/slow-drift hydrodynamic loads acting on the floating hull or structure.',
+        inputs: ['Hull geometry, draft & projected wind/current areas', 'Hydrodynamic coefficients & wave excitation parameters', 'Draft & loading condition variations'],
+        outputs: ['Environmental Force Vectors (Surge, Sway, Yaw)', 'Motion Response & Excursion Envelopes']
+      },
+      {
+        code: 'STEP 03 // STATION KEEPING & LINE MECHANICS',
+        title: 'Mooring Response & Tension Analysis',
+        summary: 'Evaluating catenary or taut mooring line restoring stiffness, fairlead tensions, watch-circle excursions, and line-damaged transient/equilibrium states.',
+        inputs: ['Mooring line segment properties (chain, wire, synthetic)', 'Fairlead coordinates & pre-tension targets', 'Intact and single-line damaged load cases'],
+        outputs: ['Peak Fairlead & Line Tension Ratios', 'Watch-Circle Excursion & Clearance Verification']
+      },
+      {
+        code: 'STEP 04 // SEABED INTERFACE & DOCUMENTATION',
+        title: 'Anchor Load Verification & Technical Reporting',
+        summary: 'Checking grounded chain length, anchor padeye loads, uplift angles, and holding capacity margins—compiled into clear, auditable engineering calculation reports.',
+        inputs: ['Seabed touchdown profiles & friction assumptions', 'Anchor type holding capacity criteria', 'Applicable safety factor guidelines'],
+        outputs: ['Anchor Load & Uplift Verification Sheet', 'Comprehensive Engineering Calculation Report']
+      }
+    ];
+
+    function selectMethodStep(index) {
+      // Update active tab styling
+      document.querySelectorAll('.method-tab').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'method-tab text-left p-4 rounded-xl border border-cyan-400 bg-cyan-500/15 transition';
+          btn.querySelector('span:first-child').className = 'font-mono text-xs text-cyan-300 block';
+          btn.querySelector('span:last-child').className = 'font-display font-semibold text-sm sm:text-base text-slate-100 mt-1 block';
+        } else {
+          btn.className = 'method-tab text-left p-4 rounded-xl border border-slate-800 bg-ocean-850/80 hover:border-slate-700 transition';
+          btn.querySelector('span:first-child').className = 'font-mono text-xs text-slate-400 block';
+          btn.querySelector('span:last-child').className = 'font-display font-semibold text-sm sm:text-base text-slate-200 mt-1 block';
+        }
+      });
+
+      const step = methodSteps[index];
+      const panel = document.getElementById('method-detail-panel');
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+          <div class="lg:w-7/12 space-y-3">
+            <span class="font-mono text-xs text-cyan-400">${step.code}</span>
+            <h3 class="font-display text-2xl font-bold text-slate-100">${step.title}</h3>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">${step.summary}</p>
+          </div>
+          <div class="lg:w-5/12 grid grid-cols-1 gap-4 bg-ocean-900/90 p-5 rounded-xl border border-slate-800">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block mb-2">Key Analytical Inputs</span>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                ${step.inputs.map(item => `<li class="flex items-start gap-2"><span class="text-cyan-400">▹</span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-slate-800">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400 block mb-2">Engineering Deliverables</span>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200 font-medium">
+                ${step.outputs.map(item => `<li class="flex items-start gap-2"><span class="text-amber-400">✓</span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    selectMethodStep(0);
+
+    // 5. Copy Email to Clipboard (Using execCommand fallback for iFrame compatibility)
+    function copyToClipboardFallback(text, successMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Unable to copy automatically. Please select and copy manually.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('contact-email-text').textContent.trim();
+      copyToClipboardFallback(email, `Copied: ${email}`);
+    }
+
+    // 6. CV Modal Controls
+    function openCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function copyCvText() {
+      const cvText = document.getElementById('cv-printable-area').innerText;
+      copyToClipboardFallback(cvText, 'CV summary text copied to clipboard!');
+    }
+
+    // Close CV modal on backdrop click or Escape key
+    document.getElementById('cv-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'cv-modal') closeCvModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCvModal();
+    });
+  </script>
+</body>
+</html>
