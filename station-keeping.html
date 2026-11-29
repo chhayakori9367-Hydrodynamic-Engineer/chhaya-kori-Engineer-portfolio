@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catenary Mooring &amp; Station-Keeping Response | Chhaya Kori</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f4c81;
+      --accent-light: #e6f0f8;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --ok: #047857;
+      --ok-bg: #d1fae5;
+      --border: #dbe3ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.94rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    .badge {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    header, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .concept-card {
+      background: #f9fbfd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .canvas-box {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .controls {
+      background: #f9fbfd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .control-val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .status-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .eq {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #eef4fa;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 8px 0;
+      display: inline-block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="index.html">&larr; Back to Main Portfolio</a>
+      <span class="badge">Technical Reference &amp; Interactive Schematic</span>
+    </div>
+
+    <header>
+      <h1>Catenary Mooring &amp; Station-Keeping Response</h1>
+      <p>
+        An engineering breakdown of how catenary mooring lines generate restoring force through suspended line geometry,
+        seabed touchdown shift, and tension build-up under vessel offset and environmental excursions.
+        Prepared by <strong>Chhaya Kori</strong> (Mooring &amp; Anchoring Analysis Engineer).
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Core Station-Keeping Concepts</h2>
+      <div class="grid-3">
+        <div class="concept-card">
+          <h3>Mean Offset vs. Excursion</h3>
+          <p>
+            <strong>Mean Offset</strong> is the steady horizontal shift of the floating unit caused by steady wind,
+            current, and mean wave drift forces. <strong>Excursion</strong> includes the dynamic wave-frequency and
+            low-frequency oscillations around that mean position.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Touchdown Point (TDP)</h3>
+          <p>
+            The <strong>Touchdown Point</strong> is where the suspended catenary curve meets the seabed. As vessel
+            offset increases, chain lifts off the seabed and the TDP migrates toward the anchor, increasing the
+            suspended weight and horizontal restoring tension.
+          </p>
+        </div>
+        <div class="concept-card">
+          <h3>Restoring Force &amp; Uplift Limit</h3>
+          <p>
+            A catenary system provides <strong>non-linear restoring stiffness</strong>. If the entire grounded chain
+            lifts off the seabed (grounded length reaches zero), uplift angle develops at the anchor—critical for
+            drag-embedment anchors designed primarily for horizontal loads.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Interactive Catenary Schematic &amp; Live Calculation</h2>
+      <p>
+        Adjust the <strong>Total Vessel Offset (Mean + Dynamic Excursion)</strong>, <strong>Water Depth</strong>, and
+        <strong>Submerged Line Weight</strong> below to observe how the catenary profile, Touchdown Point (TDP),
+        grounded seabed length, and fairlead tensions respond in real time.
+      </p>
+
+      <div class="sim-layout">
+        <div class="canvas-box">
+          <svg id="mooringSvg" viewBox="0 0 600 340" aria-label="Catenary Mooring Schematic">
+            <!-- Water background -->
+            <rect x="0" y="45" width="600" height="245" fill="#e6f2fa" />
+            <!-- Seabed -->
+            <rect x="0" y="290" width="600" height="50" fill="#d9cbb8" />
+            <line x1="0" y1="290" x2="600" y2="290" stroke="#8c7355" stroke-width="2.5" />
+
+            <!-- Sea surface -->
+            <line x1="0" y1="45" x2="600" y2="45" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="14" y="37" fill="#0369a1" font-size="12" font-weight="600">Mean Water Level (MWL)</text>
+            <text x="14" y="315" fill="#5c4934" font-size="12" font-weight="600">Seabed</text>
+
+            <!-- Reference Neutral Fairlead Line -->
+            <line id="neutralLine" x1="450" y1="45" x2="450" y2="290" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" />
+            <text id="neutralLabel" x="455" y="65" fill="#64748b" font-size="11">Neutral Pos.</text>
+
+            <!-- Grounded seabed chain -->
+            <line id="seabedChain" x1="70" y1="288" x2="220" y2="288" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Suspended catenary curve -->
+            <path id="catenaryCurve" d="" fill="none" stroke="#0f4c81" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Anchor marker -->
+            <polygon points="70,278 58,292 82,292" fill="#dc2626" />
+            <text x="48" y="272" fill="#b91c1c" font-size="12" font-weight="700">Anchor</text>
+
+            <!-- Touchdown point marker -->
+            <circle id="tdpDot" cx="220" cy="288" r="6" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+            <text id="tdpText" x="195" y="272" fill="#b45309" font-size="12" font-weight="700">TDP</text>
+
+            <!-- Floating vessel hull -->
+            <g id="vesselGroup" transform="translate(450, 32)">
+              <rect x="-42" y="0" width="84" height="26" rx="5" fill="#1e293b" />
+              <rect x="-24" y="-12" width="36" height="12" rx="2" fill="#475569" />
+              <circle cx="-36" cy="23" r="4.5" fill="#38bdf8" />
+            </g>
+            <text id="fairleadText" x="420" y="84" fill="#0f4c81" font-size="12" font-weight="700">Fairlead</text>
+
+            <!-- Offset dimension arrow -->
+            <line id="offsetArrow" x1="450" y1="22" x2="490" y2="22" stroke="#0f4c81" stroke-width="2" />
+            <text id="offsetText" x="452" y="15" fill="#0f4c81" font-size="11" font-weight="700">Offset</text>
+          </svg>
+
+          <div class="legend">
+            <span><i class="dot" style="background:#dc2626;"></i>Anchor (Fixed)</span>
+            <span><i class="dot" style="background:#d97706;"></i>Touchdown Point (TDP)</span>
+            <span><i class="dot" style="background:#0f4c81;"></i>Suspended Catenary</span>
+            <span><i class="dot" style="background:#334155;"></i>Grounded Line on Seabed</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <div class="control-header">
+              <span>Vessel Offset (Mean + Excursion)</span>
+              <span class="control-val" id="offsetVal">18 m</span>
+            </div>
+            <input type="range" id="offsetSlider" min="0" max="48" step="1" value="18" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>Water Depth (h)</span>
+              <span class="control-val" id="depthVal">120 m</span>
+            </div>
+            <input type="range" id="depthSlider" min="80" max="180" step="5" value="120" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <span>Submerged Unit Weight (w)</span>
+              <span class="control-val" id="weightVal">1.40 kN/m</span>
+            </div>
+            <input type="range" id="weightSlider" min="0.8" max="2.5" step="0.1" value="1.4" />
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-label">Horizontal Tension (T<sub>H</sub>)</span>
+              <span class="metric-value" id="thOut">-- kN</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Fairlead Tension (T<sub>F</sub>)</span>
+              <span class="metric-value" id="tfOut">-- kN</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Suspended Length (l<sub>s</sub>)</span>
+              <span class="metric-value" id="lsOut">-- m</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Grounded Seabed Line</span>
+              <span class="metric-value" id="groundOut">-- m</span>
+            </div>
+          </div>
+
+          <div id="statusBox" class="status-pill status-ok">
+            Seabed buffer intact: Zero uplift at anchor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Governing Static Catenary Equations</h2>
+      <p>
+        For an inextensible catenary line of submerged weight per unit length <strong>w</strong> (kN/m) in water depth
+        <strong>h</strong> (m) with horizontal tension component <strong>T<sub>H</sub></strong> (kN), let the catenary
+        parameter be <strong>a = T<sub>H</sub> / w</strong>:
+      </p>
+      <div class="formula-grid">
+        <div class="formula-box">
+          <h3>Suspended Line Length (l<sub>s</sub>)</h3>
+          <div class="eq">l<sub>s</sub> = sqrt(h &middot; (h + 2a))</div>
+          <p>Length of line lifted above the seabed from the Touchdown Point (TDP) to the fairlead.</p>
+        </div>
+
+        <div class="formula-box">
+          <h3>Horizontal Suspended Span (x<sub>s</sub>)</h3>
+          <div class="eq">x<sub>s</sub> = a &middot; acosh(1 + h / a)</div>
+          <p>Horizontal distance between the Touchdown Point and the vessel fairlead.</p>
+        </div>
+
+        <div class="formula-box">
+          <h3>Vertical &amp; Total Fairlead Tension</h3>
+          <div class="eq">T<sub>V</sub> = w &middot; l<sub>s</sub> &nbsp;|&nbsp; T<sub>F</sub> = T<sub>H</sub> + w &middot; h</div>
+          <p>Total tension at the fairlead equals horizontal tension plus the submerged weight of the vertical water column.</p>
+        </div>
+
+        <div class="formula-box">
+          <h3>Seabed Grounded Length (L<sub>g</sub>)</h3>
+          <div class="eq">L<sub>g</sub> = L<sub>total</sub> &minus; l<sub>s</sub></div>
+          <p>Must remain positive (L<sub>g</sub> &gt; 0) to prevent vertical uplift forces on drag anchors.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TOTAL_LINE_LENGTH = 380; // meters
+    const ANCHOR_TO_NEUTRAL_SPAN = 352; // meters
+
+    const offsetSlider = document.getElementById("offsetSlider");
+    const depthSlider = document.getElementById("depthSlider");
+    const weightSlider = document.getElementById("weightSlider");
+
+    const offsetVal = document.getElementById("offsetVal");
+    const depthVal = document.getElementById("depthVal");
+    const weightVal = document.getElementById("weightVal");
+
+    const thOut = document.getElementById("thOut");
+    const tfOut = document.getElementById("tfOut");
+    const lsOut = document.getElementById("lsOut");
+    const groundOut = document.getElementById("groundOut");
+    const statusBox = document.getElementById("statusBox");
+
+    const catenaryCurve = document.getElementById("catenaryCurve");
+    const seabedChain = document.getElementById("seabedChain");
+    const tdpDot = document.getElementById("tdpDot");
+    const tdpText = document.getElementById("tdpText");
+    const vesselGroup = document.getElementById("vesselGroup");
+    const fairleadText = document.getElementById("fairleadText");
+    const offsetArrow = document.getElementById("offsetArrow");
+    const offsetText = document.getElementById("offsetText");
+
+    function solveCatenaryParameter(h, targetSpan, totalLen) {
+      // Binary search for a = T_H / w such that:
+      // (totalLen - sqrt(h*(h + 2a))) + a * acosh(1 + h/a) = targetSpan
+      let low = 5;
+      let high = 5000;
+      for (let i = 0; i < 60; i++) {
+        const mid = 0.5 * (low + high);
+        const ls = Math.sqrt(h * (h + 2 * mid));
+        const xs = mid * Math.acosh(1 + h / mid);
+        const span = (totalLen - ls) + xs;
+        if (span < targetSpan) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      return 0.5 * (low + high);
+    }
+
+    function updateSimulation() {
+      const offset = parseFloat(offsetSlider.value);
+      const h = parseFloat(depthSlider.value);
+      const w = parseFloat(weightSlider.value);
+
+      offsetVal.textContent = `${offset} m`;
+      depthVal.textContent = `${h} m`;
+      weightVal.textContent = `${w.toFixed(2)} kN/m`;
+
+      const horizontalSpan = ANCHOR_TO_NEUTRAL_SPAN + offset;
+      const maxGeometricSpan = Math.sqrt(Math.max(1, TOTAL_LINE_LENGTH * TOTAL_LINE_LENGTH - h * h));
+      const effectiveSpan = Math.min(horizontalSpan, maxGeometricSpan - 0.5);
+
+      const a = solveCatenaryParameter(h, effectiveSpan, TOTAL_LINE_LENGTH);
+      const ls = Math.min(TOTAL_LINE_LENGTH, Math.sqrt(h * (h + 2 * a)));
+      const xs = a * Math.acosh(1 + h / a);
+      const grounded = Math.max(0, TOTAL_LINE_LENGTH - ls);
+
+      const th = a * w;
+      const tf = th + w * h;
+
+      thOut.textContent = `${th.toFixed(0)} kN`;
+      tfOut.textContent = `${tf.toFixed(0)} kN`;
+      lsOut.textContent = `${ls.toFixed(1)} m`;
+      groundOut.textContent = `${grounded.toFixed(1)} m`;
+
+      if (grounded <= 8) {
+        statusBox.className = "status-pill status-warn";
+        statusBox.textContent = "Warning: Grounded line nearly exhausted — anchor uplift risk!";
+      } else {
+        statusBox.className = "status-pill status-ok";
+        statusBox.textContent = `Seabed buffer intact (${grounded.toFixed(1)} m on seabed): Zero uplift at anchor.`;
+      }
+
+      // SVG mapping
+      const anchorX = 70;
+      const seabedY = 288;
+      const surfaceY = 45;
+      const neutralFairleadX = 450;
+      const fairleadX = neutralFairleadX + offset * 1.45;
+      const fairleadY = surfaceY + 10;
+
+      const scaleX = (fairleadX - anchorX) / effectiveSpan;
+      const tdpX = anchorX + grounded * scaleX;
+
+      seabedChain.setAttribute("x1", anchorX);
+      seabedChain.setAttribute("x2", Math.max(anchorX, tdpX));
+
+      tdpDot.setAttribute("cx", Math.max(anchorX, tdpX));
+      tdpText.setAttribute("x", Math.max(anchorX + 6, tdpX - 12));
+
+      vesselGroup.setAttribute("transform", `translate(${fairleadX + 36}, 32)`);
+      fairleadText.setAttribute("x", fairleadX - 24);
+
+      offsetArrow.setAttribute("x1", neutralFairleadX);
+      offsetArrow.setAttribute("x2", fairleadX);
+      offsetText.setAttribute("x", neutralFairleadX + 4);
+      offsetText.textContent = offset > 0 ? `+${offset} m` : "0 m";
+
+      // Build catenary SVG path from TDP to Fairlead
+      const steps = 36;
+      let pathD = "";
+      for (let i = 0; i <= steps; i++) {
+        const frac = i / steps;
+        const xLocal = frac * xs;
+        const yLocal = a * (Math.cosh(xLocal / a) - 1);
+        const px = tdpX + xLocal * scaleX;
+        const py = seabedY - (yLocal / h) * (seabedY - fairleadY);
+        pathD += (i === 0 ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+      catenaryCurve.setAttribute("d", pathD);
+    }
+
+    offsetSlider.addEventListener("input", updateSimulation);
+    depthSlider.addEventListener("input", updateSimulation);
+    weightSlider.addEventListener("input", updateSimulation);
+
+    updateSimulation();
+  </script>
+</body>
+</html>
